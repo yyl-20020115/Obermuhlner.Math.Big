@@ -782,8 +782,7 @@ public static class BigDecimalMath
                 result = _log3Cache;
             else
             {
-                _log3Cache = LogUsingNewton(Three, mathContext);
-                return _log3Cache;
+                return _log3Cache = LogUsingNewton(Three, mathContext);
             }
         }
         return Round(result, mathContext);

@@ -163,7 +163,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
         // .NET's "R" format drops it ("10"), so append ".0" to match Java.
         if (s.IndexOf('.') < 0 && s.IndexOf('E') < 0 && s.IndexOf('e') < 0)
             s += ".0";
-        return new BigDecimal(s);
+        return new (s);
     }
 
     /// <summary>Returns a BigDecimal whose value is (BigInteger val), with a scale of zero.</summary>
@@ -179,11 +179,11 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
         if (s[0] == '-')
         {
             negative = true;
-            s = s.Substring(1);
+            s = s[1..];
         }
         else if (s[0] == '+')
         {
-            s = s.Substring(1);
+            s = s[1..];
         }
 
         if (s.Length == 0)
@@ -193,10 +193,10 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
         var eIndex = s.IndexOfAny(['e', 'E']);
         if (eIndex >= 0)
         {
-            var expStr = s.Substring(eIndex + 1);
+            var expStr = s[(eIndex + 1)..];
             if (!int.TryParse(expStr, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out exponent))
                 throw new FormatException($"Invalid exponent: {expStr}");
-            s = s.Substring(0, eIndex);
+            s = s[..eIndex];
         }
 
         var dotIndex = s.IndexOf('.');
@@ -288,7 +288,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
         var maxScale = System.Math.Max(_scale, augend._scale);
         var a = _unscaledValue * Pow10(maxScale - _scale);
         var b = augend._unscaledValue * Pow10(maxScale - augend._scale);
-        return new BigDecimal(a + b, maxScale);
+        return new (a + b, maxScale);
     }
 
     /// <summary>Returns a BigDecimal whose value is (this + augend), with rounding per MathContext.</summary>
@@ -299,12 +299,12 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
     public BigDecimal Subtract(BigDecimal subtrahend)
     {
         if (_scale == subtrahend._scale)
-            return new BigDecimal(_unscaledValue - subtrahend._unscaledValue, _scale);
+            return new (_unscaledValue - subtrahend._unscaledValue, _scale);
 
         var maxScale = System.Math.Max(_scale, subtrahend._scale);
         var a = _unscaledValue * Pow10(maxScale - _scale);
         var b = subtrahend._unscaledValue * Pow10(maxScale - subtrahend._scale);
-        return new BigDecimal(a - b, maxScale);
+        return new (a - b, maxScale);
     }
 
     /// <summary>Returns a BigDecimal whose value is (this - subtrahend), with rounding per MathContext.</summary>
@@ -347,7 +347,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
                     quotient /= BigTen;
                     scale--;
                 }
-                return new BigDecimal(sign < 0 ? -quotient : quotient, scale);
+                return new (sign < 0 ? -quotient : quotient, scale);
             }
             scaledNum *= BigTen;
             scale++;
@@ -365,7 +365,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
             return Divide(divisor);
 
         if (_unscaledValue.IsZero)
-            return new BigDecimal(BigInteger.Zero, 0);
+            return new (BigInteger.Zero, 0);
 
         var sign = Sign * divisor.Sign;
         var num = BigInteger.Abs(_unscaledValue);
@@ -423,7 +423,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
         var a = _unscaledValue * Pow10(maxScale - _scale);
         var b = divisor._unscaledValue * Pow10(maxScale - divisor._scale);
         var remainder = a % b;
-        return new BigDecimal(remainder, maxScale);
+        return new (remainder, maxScale);
     }
 
     /// <summary>Returns (this % divisor), rounded with the specified MathContext (Java remainder(BigDecimal, MathContext)).</summary>
@@ -453,7 +453,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
     }
 
     /// <summary>Returns a BigDecimal whose value is the absolute value of this BigDecimal.</summary>
-    public BigDecimal Abs() => _unscaledValue.Sign >= 0 ? this : new BigDecimal(BigInteger.Abs(_unscaledValue), _scale);
+    public BigDecimal Abs() => _unscaledValue.Sign >= 0 ? this : new (BigInteger.Abs(_unscaledValue), _scale);
 
     /// <summary>Returns a BigDecimal whose value is (-this).</summary>
     public BigDecimal Negate() => new(-_unscaledValue, _scale);
@@ -628,7 +628,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
         if (negative)
             quotient = -quotient;
 
-        return new BigDecimal(quotient, newScale);
+        return new (quotient, newScale);
     }
 
     private void RoundInPlace(MathContext context)
@@ -680,8 +680,8 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
             return this;
         var diff = _scale - newScale;
         return diff > 0
-            ? new BigDecimal(_unscaledValue / Pow10(diff), newScale)
-            : new BigDecimal(_unscaledValue * Pow10(-diff), newScale);
+            ? new (_unscaledValue / Pow10(diff), newScale)
+            : new (_unscaledValue * Pow10(-diff), newScale);
     }
 
     /// <summary>Returns a BigDecimal with the specified scale, applying rounding if necessary.</summary>
@@ -691,7 +691,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
             return this;
         var diff = _scale - newScale;
         if (diff < 0)
-            return new BigDecimal(_unscaledValue * Pow10(-diff), newScale);
+            return new (_unscaledValue * Pow10(-diff), newScale);
 
         var divisor = Pow10(diff);
         var absValue = BigInteger.Abs(_unscaledValue);
@@ -720,7 +720,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
             quotient += BigInteger.One;
         if (negative)
             quotient = -quotient;
-        return new BigDecimal(quotient, newScale);
+        return new (quotient, newScale);
     }
 
     /// <summary>Returns a BigDecimal with the specified scale, applying rounding per MathContext.</summary>
@@ -729,11 +729,11 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
 
     /// <summary>Returns a BigDecimal which is this with the decimal point moved n places to the left.</summary>
     public BigDecimal MovePointLeft(int n)
-        => n < 0 ? MovePointRight(-n) : new BigDecimal(_unscaledValue, _scale + n);
+        => n < 0 ? MovePointRight(-n) : new (_unscaledValue, _scale + n);
 
     /// <summary>Returns a BigDecimal which is this with the decimal point moved n places to the right.</summary>
     public BigDecimal MovePointRight(int n)
-        => n < 0 ? MovePointLeft(-n) : new BigDecimal(_unscaledValue, _scale - n);
+        => n < 0 ? MovePointLeft(-n) : new (_unscaledValue, _scale - n);
 
     /// <summary>Returns a BigDecimal which is this multiplied by 10^n.</summary>
     public BigDecimal ScaleByPowerOfTen(int n) => new(_unscaledValue, _scale - n);
@@ -751,7 +751,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
             value /= BigTen;
             scale--;
         }
-        return new BigDecimal(value, scale);
+        return new (value, scale);
     }
 
     /// <summary>Returns the unit in the last place of this BigDecimal.</summary>
@@ -827,7 +827,7 @@ public sealed class BigDecimal : IComparable<BigDecimal>, IEquatable<BigDecimal>
             return sign + "0." + new string('0', _scale - digits.Length) + digits;
 
         var point = digits.Length - _scale;
-        return sign + digits.Substring(0, point) + "." + digits.Substring(point);
+        return string.Concat(sign, digits.AsSpan(0, point), ".", digits.AsSpan(point));
     }
 
     /// <summary>Returns a string representation of this BigDecimal using engineering notation.</summary>

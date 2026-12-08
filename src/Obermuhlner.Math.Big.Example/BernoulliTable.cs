@@ -2,7 +2,6 @@ namespace Obermuhlner.Math.Big.Example;
 
 public class BernoulliTable
 {
-
     public static void Main(string[] args)
     {
         PrintBernoulliTableSimple(500);
@@ -13,60 +12,61 @@ public class BernoulliTable
         Console.WriteLine("{0,-3},{1}", "N", "Bernoulli");
         for (int i = 0; i < n; i++)
         {
-            BigRational b = BigRational.Bernoulli(i).Reduce();
+            var b = BigRational.Bernoulli(i).Reduce();
             Console.WriteLine("{0,-3},{1}", i, b.ToRationalString());
         }
     }
 
     private static void PrintBernoulliTableHtml(int n)
     {
-        Console.Write("<table>\n");
-
-        Console.Write("<thead>\n");
-        Console.Write("<th>N</th>");
-        Console.Write("<th>Bernoulli object</th>\n");
-        Console.Write("</thead>\n");
+        Console.WriteLine("<table>");
+        Console.WriteLine("<thead>");
+        Console.WriteLine("<th>N</th>");
+        Console.WriteLine("<th>Bernoulli object</th>");
+        Console.WriteLine("</thead>");
         for (int i = 0; i < n; i++)
         {
-            BigRational b = BigRational.Bernoulli(i).Reduce();
-            Console.Write("<tr>");
-            Console.WriteLine("<td>{0,-3}</td>", i);
-            Console.WriteLine("<td>{0,-50}</td>", b.ToRationalString());
-            Console.Write("</tr>\n");
+            var b = BigRational.Bernoulli(i).Reduce();
+            Console.WriteLine("<tr>");
+            Console.WriteLine($"<td>{i,-3}</td>");
+            Console.WriteLine($"<td>{b.ToRationalString(),-50}</td>");
+            Console.WriteLine("</tr>");
         }
-        Console.Write("</table>\n");
+        Console.WriteLine("</table>");
     }
 
     private static void PrintBernoulliTableHtml2(int n)
     {
-        Console.Write("<table>\n");
-
-        Console.Write("</thead>\n");
+        Console.WriteLine("<table>");
+        Console.WriteLine("<thead>");
+        Console.WriteLine("<th>N</th>");
+        Console.WriteLine("<th>Bernoulli object</th>");
+        Console.WriteLine("</thead>");
         for (int i = 0; i < n; i++)
         {
-            BigRational b = BigRational.Bernoulli(i).Reduce();
-            Console.Write("<tr>");
-            Console.WriteLine("<td style=\"vertical-align: middle\">B<sub>{0}</sub>&nbsp;=</td>", i);
-            Console.Write("<td>\n");
+            var b = BigRational.Bernoulli(i).Reduce();
+            Console.WriteLine("<tr>");
+            Console.WriteLine($"<td style=\"vertical-align: middle\">B<sub>{i}</sub>&nbsp;=</td>");
+            Console.WriteLine("<td>");
 
-            Console.Write("<span style=\"display: block; text-align: center; vertical-align: middle\">\n");
+            Console.WriteLine("<span style=\"display: block; text-align: center; vertical-align: middle\">");
             if (b.IsInteger)
             {
-                Console.Write("{0}", b);
+                Console.WriteLine($"{b}");
             }
             else
             {
-                Console.Write("<span style=\"border-bottom:solid 1px black;\">&nbsp;{0}&nbsp;", b.NumeratorBigInteger);
-                Console.Write("</span><br>\n");
-                Console.Write("<span>&nbsp;{0}&nbsp;", b.DenominatorBigInteger);
-                Console.Write("</span>\n");
+                Console.WriteLine("<span style=\"border-bottom:solid 1px black;\">&nbsp;{0}&nbsp;", b.NumeratorBigInteger);
+                Console.WriteLine("</span><br>");
+                Console.WriteLine($"<span>&nbsp;{b.DenominatorBigInteger}&nbsp;");
+                Console.WriteLine("</span>");
             }
-            Console.Write("</span>\n");
+            Console.WriteLine("</span>");
 
-            Console.Write("<td/>\n");
-            Console.Write("</tr>\n");
+            Console.WriteLine("</td>");
+            Console.WriteLine("</tr>");
         }
-        Console.Write("</table>\n");
+        Console.WriteLine("</table>");
     }
 }
 

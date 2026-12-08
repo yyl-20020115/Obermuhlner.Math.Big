@@ -1,6 +1,5 @@
 namespace Obermuhlner.Math.Big;
 
-
 /**
  * A wrapper around {@link BigDecimalMath} that passes a current {@link MathContext} to the
  * functions that need a {@link MathContext} argument.
@@ -140,7 +139,7 @@ public class DefaultBigDecimalMath
         var propertyValue = (Environment.GetEnvironmentVariable(propertyKey) ?? defaultValue.ToString());
         try
         {
-            return (RoundingMode)Enum.Parse(typeof(RoundingMode), propertyValue, true);
+            return Enum.Parse<RoundingMode>(propertyValue, true);
         }
         catch (ArgumentException _)
         {
@@ -174,7 +173,7 @@ public class DefaultBigDecimalMath
         set
         {
             ArgumentNullException.ThrowIfNull(value);
-            DefaultBigDecimalMath.defaultMathContext = value;
+            defaultMathContext = value;
         }
     }
 
@@ -209,7 +208,7 @@ public class DefaultBigDecimalMath
      */
     public static void WithLocalMathContext(MathContext mathContext, Action runnable)
     {
-        using LocalMathContext context = CreateLocalMathContext(mathContext);
+        using var context = CreateLocalMathContext(mathContext);
         runnable.Invoke();
     }
 

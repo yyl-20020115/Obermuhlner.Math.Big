@@ -281,7 +281,7 @@ public sealed class BigComplex(BigDecimal real, BigDecimal imaginary)
 	 *
 	 * @return the calculated {@link BigComplex} result
 	 */
-    public BigComplex Conjugate => ValueOf(real, imaginary.Negate());
+    public BigComplex Conjugate() => ValueOf(real, imaginary.Negate());
 
     /**
 	 * Calculates the negation {@code -a - bi} of this complex number.
@@ -290,7 +290,7 @@ public sealed class BigComplex(BigDecimal real, BigDecimal imaginary)
 	 *
 	 * @return the calculated {@link BigComplex} result
 	 */
-    public BigComplex Negate => ValueOf(real.Negate(), imaginary.Negate());
+    public BigComplex Negate() => ValueOf(real.Negate(), imaginary.Negate());
 
     /**
 	 * Calculates the absolute value (also known as magnitude, length or radius) of this complex number.
@@ -430,11 +430,7 @@ public sealed class BigComplex(BigDecimal real, BigDecimal imaginary)
                 case 0:
                     return ZERO;
                 default:
-                    if (imaginary.CompareTo(BigDecimal.One) == 0)
-                    {
-                        return I;
-                    }
-
+                    if (imaginary.CompareTo(BigDecimal.One) == 0) return I;
                     break;
             }
         }

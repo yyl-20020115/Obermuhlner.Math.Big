@@ -24,7 +24,7 @@ public class BigComplexMath
 	 * @return the calculated {@link BigComplex} result
 	 * @see BigComplex#conjugate()
 	 */
-    public static BigComplex Conjugate(BigComplex x) => x.Conjugate;
+    public static BigComplex Conjugate(BigComplex x) => x.Conjugate();
 
     /**
 	 * Calculates the absolute value (also known as magnitude, length or radius) of the given complex number using the specified {@link MathContext}.
@@ -105,7 +105,7 @@ public class BigComplexMath
         }
 
         var result = Pow(x.Add(bigA, mc), x.Add(BigDecimal.ValueOf(0.5), mc), mc);
-        result = result.Multiply(Exp(x.Negate.Subtract(bigA, mc), mc), mc);
+        result = result.Multiply(Exp(x.Negate().Subtract(bigA, mc), mc), mc);
         result = result.Multiply(factor, mc);
 
         return result.Round(mathContext);
@@ -244,7 +244,7 @@ public class BigComplexMath
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
-        return BigComplex.I.Negate.Multiply(Log(BigComplex.I.Multiply(x, mc).Add(Sqrt(BigComplex.ONE.Subtract(x.Multiply(x, mc), mc), mc), mc), mc), mc).Round(mathContext);
+        return BigComplex.I.Negate().Multiply(Log(BigComplex.I.Multiply(x, mc).Add(Sqrt(BigComplex.ONE.Subtract(x.Multiply(x, mc), mc), mc), mc), mc), mc).Round(mathContext);
     }
 
     /**
@@ -260,7 +260,7 @@ public class BigComplexMath
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
-        return BigComplex.I.Negate.Multiply(Log(x.Add(Sqrt(x.Multiply(x, mc).Subtract(BigComplex.ONE, mc), mc), mc), mc), mc).Round(mathContext);
+        return BigComplex.I.Negate().Multiply(Log(x.Add(Sqrt(x.Multiply(x, mc).Subtract(BigComplex.ONE, mc), mc), mc), mc), mc).Round(mathContext);
     }
 
     /**
