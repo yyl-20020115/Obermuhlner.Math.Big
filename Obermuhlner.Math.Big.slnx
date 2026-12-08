@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Obermuhlner.Math.Big/Obermuhlner.Math.Big.csproj" />
+  <Project Path="src/Obermuhlner.Math.Big.Example/Obermuhlner.Math.Big.Example.csproj" />
+  <Project Path="tests/Obermuhlner.Math.Big.Tests/Obermuhlner.Math.Big.Tests.csproj" />
+</Solution>
