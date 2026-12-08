@@ -876,7 +876,7 @@ public class BigFloat(BigDecimal value, BigFloat.BigFloatContext context) : ICom
     {
         private static readonly BigFloatContext DUMMY_CONTEXT = BigFloat.CreateContext(MathContext.Decimal32);
 
-        private Type _type = type;
+        private readonly Type _type = type;
 
         public override bool IsSpecial => true;
 
