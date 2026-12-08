@@ -5,16 +5,14 @@ namespace Obermuhlner.Math.Big.Internal;
 /// (as defined by the precision in the MathContext) is reached.
 /// Stores the factors of the Taylor series terms so that future calculations are faster.
 /// </summary>
-internal abstract class SeriesCalculator
+internal abstract class SeriesCalculator(bool calculateInPairs)
 {
-    private readonly bool _calculateInPairs;
+    private readonly bool _calculateInPairs = calculateInPairs;
     private readonly List<BigRational> _factors = [];
 
     protected SeriesCalculator() : this(false)
     {
     }
-
-    protected SeriesCalculator(bool calculateInPairs) => _calculateInPairs = calculateInPairs;
 
     public BigDecimal Calculate(BigDecimal x, MathContext mathContext)
     {
