@@ -46,10 +46,10 @@ public static class BigDecimalMath
     private static readonly Lock SpougeFactorialConstantsCacheLock = new();
 
     /// <summary>Creates a BigDecimal from a string, optimized for large strings.</summary>
-    public static BigDecimal ToBigDecimal(string value) => ToBigDecimal(value, MathContext.Unlimited);
+    public static BigDecimal ToBigDecimal(this string value) => ToBigDecimal(value, MathContext.Unlimited);
 
     /// <summary>Creates a BigDecimal from a string with a MathContext, optimized for large strings.</summary>
-    public static BigDecimal ToBigDecimal(string value, MathContext mathContext)
+    public static BigDecimal ToBigDecimal(this string value, MathContext mathContext)
     {
         int len = value.Length;
         if (len < 600)
@@ -58,7 +58,7 @@ public static class BigDecimalMath
         return ToBigDecimal(value, mathContext, splitLength);
     }
 
-    internal static BigDecimal ToBigDecimal(string value, MathContext mathContext, int splitLength)
+    internal static BigDecimal ToBigDecimal(this string value, MathContext mathContext, int splitLength)
     {
         var len = value.Length;
         if (len < splitLength)
@@ -182,21 +182,21 @@ public static class BigDecimalMath
     }
 
     /// <summary>Returns whether the specified value can be represented as an int.</summary>
-    public static bool IsIntValue(BigDecimal value)
+    public static bool IsIntValue(this BigDecimal value)
     {
         try { value.ToInt32Exact(); return true; }
         catch (ArithmeticException) { return false; }
     }
 
     /// <summary>Returns whether the specified value can be represented as a long.</summary>
-    public static bool IsLongValue(BigDecimal value)
+    public static bool IsLongValue(this BigDecimal value)
     {
         try { value.ToInt64Exact(); return true; }
         catch (ArithmeticException) { return false; }
     }
 
     /// <summary>Returns whether the specified value can be represented as a double (without overflow).</summary>
-    public static bool IsDoubleValue(BigDecimal value)
+    public static bool IsDoubleValue(this BigDecimal value)
     {
         if (value.CompareTo(DoubleMaxValue) > 0) return false;
         if (value.CompareTo(DoubleMaxValue.Negate()) < 0) return false;
@@ -204,33 +204,33 @@ public static class BigDecimalMath
     }
 
     /// <summary>Returns the mantissa of the specified value written as mantissa * 10^exponent.</summary>
-    public static BigDecimal Mantissa(BigDecimal value)
+    public static BigDecimal Mantissa(this BigDecimal value)
     {
         var exponent = Exponent(value);
         return exponent == 0 ? value : value.MovePointLeft(exponent);
     }
 
     /// <summary>Returns the exponent of the specified value written as mantissa * 10^exponent.</summary>
-    public static int Exponent(BigDecimal value) => value.Precision - value.Scale - 1;
+    public static int Exponent(this BigDecimal value) => value.Precision - value.Scale - 1;
 
     /// <summary>Returns the number of significant digits of the specified value.</summary>
-    public static int SignificantDigits(BigDecimal value)
+    public static int SignificantDigits(this BigDecimal value)
     {
         var stripped = value.StripTrailingZeros();
         return stripped.Scale >= 0 ? stripped.Precision : stripped.Precision - stripped.Scale;
     }
 
     /// <summary>Returns the integral part (left of the decimal point).</summary>
-    public static BigDecimal IntegralPart(BigDecimal value) => value.SetScale(0, RoundingMode.Down);
+    public static BigDecimal IntegralPart(this BigDecimal value) => value.SetScale(0, RoundingMode.Down);
 
     /// <summary>Returns the fractional part (right of the decimal point).</summary>
-    public static BigDecimal FractionalPart(BigDecimal value) => value.Subtract(IntegralPart(value));
+    public static BigDecimal FractionalPart(this BigDecimal value) => value.Subtract(IntegralPart(value));
 
     /// <summary>Rounds the specified value to the precision of the MathContext.</summary>
-    public static BigDecimal Round(BigDecimal value, MathContext mathContext) => value.Round(mathContext);
+    public static BigDecimal Round(this BigDecimal value, MathContext mathContext) => value.Round(mathContext);
 
     /// <summary>Rounds the specified value including trailing zeroes.</summary>
-    public static BigDecimal RoundWithTrailingZeroes(BigDecimal value, MathContext mathContext)
+    public static BigDecimal RoundWithTrailingZeroes(this BigDecimal value, MathContext mathContext)
     {
         if (value.Precision == mathContext.Precision) return value;
         if (value.Sign == 0)
@@ -252,10 +252,10 @@ public static class BigDecimalMath
     }
 
     /// <summary>Returns the reciprocal 1/x.</summary>
-    public static BigDecimal Reciprocal(BigDecimal x, MathContext mathContext) => BigDecimal.One.Divide(x, mathContext);
+    public static BigDecimal Reciprocal(this BigDecimal x, MathContext mathContext) => BigDecimal.One.Divide(x, mathContext);
 
     /// <summary>Calculates the factorial of an int.</summary>
-    public static BigDecimal Factorial(int n)
+    public static BigDecimal Factorial(this int n)
     {
         if (n < 0) throw new ArithmeticException("Illegal factorial(n) for n < 0: n = " + n);
         if (n < FactorialCache.Length) return FactorialCache[n];
@@ -286,7 +286,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the factorial of a BigDecimal using Spouge's approximation.</summary>
-    public static BigDecimal Factorial(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Factorial(this BigDecimal x, MathContext mathContext)
     {
         if (IsIntValue(x))
             return Round(Factorial(x.ToInt32Exact()), mathContext);
@@ -339,18 +339,18 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the gamma function Gamma(x) = factorial(x - 1).</summary>
-    public static BigDecimal Gamma(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Gamma(this BigDecimal x, MathContext mathContext)
         => Factorial(x.Subtract(BigDecimal.One), mathContext);
 
     /// <summary>Calculates the Bernoulli number for the specified index.</summary>
-    public static BigDecimal Bernoulli(int n, MathContext mathContext)
+    public static BigDecimal Bernoulli(this int n, MathContext mathContext)
     {
         if (n < 0) throw new ArithmeticException("Illegal bernoulli(n) for n < 0: n = " + n);
         return BigRational.Bernoulli(n).ToBigDecimal(mathContext);
     }
 
     /// <summary>Calculates x to the power of y (x^y).</summary>
-    public static BigDecimal Pow(BigDecimal x, BigDecimal y, MathContext mathContext)
+    public static BigDecimal Pow(this BigDecimal x, BigDecimal y, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         if (x.Sign == 0)
@@ -378,7 +378,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates x to the power of a long y using exponentiation by squaring.</summary>
-    public static BigDecimal Pow(BigDecimal x, long y, MathContext mathContext)
+    public static BigDecimal Pow(this BigDecimal x, long y, MathContext mathContext)
     {
         MathContext mc = mathContext.Precision == 0 ? mathContext : new MathContext(mathContext.Precision + 10, mathContext.RoundingMode);
         if (y < 0)
@@ -397,7 +397,7 @@ public static class BigDecimalMath
         return Round(result, mathContext);
     }
 
-    private static BigDecimal PowInteger(BigDecimal x, BigDecimal integerY, MathContext mathContext)
+    private static BigDecimal PowInteger(this BigDecimal x, BigDecimal integerY, MathContext mathContext)
     {
         if (FractionalPart(integerY).Sign != 0)
             throw new ArgumentException("Not integer value: " + integerY);
@@ -422,7 +422,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the square root of x.</summary>
-    public static BigDecimal Sqrt(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Sqrt(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         switch (x.Sign)
@@ -468,7 +468,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the n'th root of x.</summary>
-    public static BigDecimal Root(BigDecimal x, BigDecimal n, MathContext mathContext)
+    public static BigDecimal Root(this BigDecimal x, BigDecimal n, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         if (n.Sign <= 0) throw new ArithmeticException("Illegal root(x, n) for n <= 0: n = " + n);
@@ -518,7 +518,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the natural logarithm of x.</summary>
-    public static BigDecimal Log(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Log(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         if (x.Sign <= 0) throw new ArithmeticException("Illegal log(x) for x <= 0: x = " + x);
@@ -534,7 +534,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the logarithm base 2 of x.</summary>
-    public static BigDecimal Log2(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Log2(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
@@ -543,7 +543,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the logarithm base 10 of x.</summary>
-    public static BigDecimal Log10(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Log10(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 2, mathContext.RoundingMode);
@@ -667,7 +667,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Returns the number pi with the precision specified by the MathContext.</summary>
-    public static BigDecimal Pi(MathContext mathContext)
+    public static BigDecimal Pi(this MathContext mathContext)
     {
         CheckMathContext(mathContext);
         BigDecimal? result;
@@ -724,7 +724,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Returns the number e with the precision specified by the MathContext.</summary>
-    public static BigDecimal E(MathContext mathContext)
+    public static BigDecimal E(this MathContext mathContext)
     {
         CheckMathContext(mathContext);
         BigDecimal? result;
@@ -789,7 +789,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates e^x.</summary>
-    public static BigDecimal Exp(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Exp(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         if (x.Sign == 0) return BigDecimal.One;
@@ -819,7 +819,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the sine of x.</summary>
-    public static BigDecimal Sin(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Sin(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 6, mathContext.RoundingMode);
@@ -834,7 +834,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the arc sine of x.</summary>
-    public static BigDecimal Asin(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Asin(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         if (x.CompareTo(BigDecimal.One) > 0) throw new ArithmeticException("Illegal asin(x) for x > 1: x = " + x);
@@ -852,7 +852,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the cosine of x.</summary>
-    public static BigDecimal Cos(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Cos(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 6, mathContext.RoundingMode);
@@ -867,7 +867,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the arc cosine of x.</summary>
-    public static BigDecimal Acos(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Acos(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         if (x.CompareTo(BigDecimal.One) > 0) throw new ArithmeticException("Illegal acos(x) for x > 1: x = " + x);
@@ -878,7 +878,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the tangent of x.</summary>
-    public static BigDecimal Tan(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Tan(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         if (x.Sign == 0) return BigDecimal.Zero;
@@ -888,7 +888,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the arc tangent of x.</summary>
-    public static BigDecimal Atan(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Atan(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 6, mathContext.RoundingMode);
@@ -898,7 +898,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the arc tangent of y/x in the range -pi to pi.</summary>
-    public static BigDecimal Atan2(BigDecimal y, BigDecimal x, MathContext mathContext)
+    public static BigDecimal Atan2(this BigDecimal y, BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 3, mathContext.RoundingMode);
@@ -916,7 +916,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the cotangent of x.</summary>
-    public static BigDecimal Cot(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Cot(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         if (x.Sign == 0) throw new ArithmeticException("Illegal cot(x) for x = 0");
@@ -926,7 +926,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the inverse cotangent of x.</summary>
-    public static BigDecimal Acot(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Acot(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
@@ -935,7 +935,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the hyperbolic sine of x.</summary>
-    public static BigDecimal Sinh(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Sinh(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
@@ -944,7 +944,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the hyperbolic cosine of x.</summary>
-    public static BigDecimal Cosh(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Cosh(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
@@ -953,7 +953,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the hyperbolic tangent of x.</summary>
-    public static BigDecimal Tanh(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Tanh(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 6, mathContext.RoundingMode);
@@ -962,7 +962,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the hyperbolic cotangent of x.</summary>
-    public static BigDecimal Coth(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Coth(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 6, mathContext.RoundingMode);
@@ -971,7 +971,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the inverse hyperbolic sine of x.</summary>
-    public static BigDecimal Asinh(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Asinh(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 10, mathContext.RoundingMode);
@@ -980,7 +980,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the inverse hyperbolic cosine of x.</summary>
-    public static BigDecimal Acosh(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Acosh(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 6, mathContext.RoundingMode);
@@ -989,7 +989,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the inverse hyperbolic tangent of x.</summary>
-    public static BigDecimal Atanh(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Atanh(this BigDecimal x, MathContext mathContext)
     {
         if (x.CompareTo(BigDecimal.One) >= 0) throw new ArithmeticException("Illegal atanh(x) for x >= 1: x = " + x);
         if (x.CompareTo(MinusOne) <= 0) throw new ArithmeticException("Illegal atanh(x) for x <= -1: x = " + x);
@@ -1000,7 +1000,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Calculates the inverse hyperbolic cotangent of x.</summary>
-    public static BigDecimal Acoth(BigDecimal x, MathContext mathContext)
+    public static BigDecimal Acoth(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 6, mathContext.RoundingMode);
@@ -1009,7 +1009,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Converts an angle in radians to degrees.</summary>
-    public static BigDecimal ToDegrees(BigDecimal x, MathContext mathContext)
+    public static BigDecimal ToDegrees(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 6, mathContext.RoundingMode);
@@ -1018,7 +1018,7 @@ public static class BigDecimalMath
     }
 
     /// <summary>Converts an angle in degrees to radians.</summary>
-    public static BigDecimal ToRadians(BigDecimal x, MathContext mathContext)
+    public static BigDecimal ToRadians(this BigDecimal x, MathContext mathContext)
     {
         CheckMathContext(mathContext);
         MathContext mc = new(mathContext.Precision + 6, mathContext.RoundingMode);

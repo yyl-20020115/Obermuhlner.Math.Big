@@ -42,6 +42,10 @@ public sealed class BigComplex(BigDecimal real, BigDecimal imaginary)
 	 * The imaginary {@link BigDecimal} part of this complex number.
 	 */
     public BigDecimal imaginary = imaginary;
+    public BigComplex(double real = 0.0, double imaginary = 0.0)
+        : this(BigDecimal.ValueOf(real), BigDecimal.ValueOf(imaginary))
+    {
+    }
 
     /**
 	 * Calculates the addition of the given complex value to this complex number.
@@ -304,7 +308,7 @@ public sealed class BigComplex(BigDecimal real, BigDecimal imaginary)
 	 * @see #AbsSquare(MathContext)
 	 */
     public BigDecimal Abs(MathContext mathContext) => BigDecimalMath.Sqrt(AbsSquare(mathContext), mathContext);
-
+	public BigDecimal Magnitude => Abs(MathContext.Unlimited);
     /**
 	 * Calculates the angle in radians (also known as argument) of this complex number.
 	 *
@@ -370,8 +374,8 @@ public sealed class BigComplex(BigDecimal real, BigDecimal imaginary)
 	 *
 	 * @see #strictEquals(object)
 	 */
-    public override bool Equals(object? obj) 
-		=> this == obj || (obj != null && GetType() == obj.GetType() && obj is BigComplex other && real.CompareTo(other.real) == 0 && imaginary.CompareTo(other.imaginary) == 0);
+    public override bool Equals(object? obj)
+        => this == obj || (obj != null && GetType() == obj.GetType() && obj is BigComplex other && real.CompareTo(other.real) == 0 && imaginary.CompareTo(other.imaginary) == 0);
 
     /**
 	 * Returns whether the real and imaginary parts of this complex number are strictly equal.
@@ -384,8 +388,8 @@ public sealed class BigComplex(BigDecimal real, BigDecimal imaginary)
 	 * @return {@code true} if the specified object is strictly equal to this complex number
 	 * @see #equals(object)
 	 */
-    public bool StrictEquals(object obj) 
-		=> this == obj || (obj != null && GetType() == obj.GetType() && obj is BigComplex other && real.Equals(other.real) && imaginary.Equals(other.imaginary));
+    public bool StrictEquals(object obj)
+        => this == obj || (obj != null && GetType() == obj.GetType() && obj is BigComplex other && real.Equals(other.real) && imaginary.Equals(other.imaginary));
 
     public override string ToString() => imaginary.Sign >= 0 ? "(" + real + " + " + imaginary + " i)" : "(" + real + " - " + imaginary.Negate() + " i)";
 
@@ -452,5 +456,30 @@ public sealed class BigComplex(BigDecimal real, BigDecimal imaginary)
                 radius.Multiply(BigDecimalMath.Sin(angle, mathContext), mathContext));
 
     public static BigComplex ValueOfPolar(double radius, double angle, MathContext mathContext) => ValueOfPolar(BigDecimal.ValueOf(radius), BigDecimal.ValueOf(angle), mathContext);
+
+    public static BigComplex operator +(BigComplex big, BigComplex other) => big.Add(other);
+    public static BigComplex operator -(BigComplex big, BigComplex other) => big.Subtract(other);
+    public static BigComplex operator *(BigComplex big, BigComplex other) => big.Multiply(other);
+    public static BigComplex operator /(BigComplex big, BigComplex other) => big.Divide(other, MathContext.Unlimited);
+
+    public static BigComplex operator +(BigComplex big, int other) => big.Add(new BigComplex(other));
+    public static BigComplex operator -(BigComplex big, int other) => big.Subtract(new BigComplex(other));
+    public static BigComplex operator *(BigComplex big, int other) => big.Multiply(new BigComplex(other));
+    public static BigComplex operator /(BigComplex big, int other) => big.Divide(new BigComplex(other), MathContext.Unlimited);
+
+    public static BigComplex operator +(BigComplex big, long other) => big.Add(new BigComplex(other));
+    public static BigComplex operator -(BigComplex big, long other) => big.Subtract(new BigComplex(other));
+    public static BigComplex operator *(BigComplex big, long other) => big.Multiply(new BigComplex(other));
+    public static BigComplex operator /(BigComplex big, long other) => big.Divide(new BigComplex(other), MathContext.Unlimited);
+
+    public static BigComplex operator +(BigComplex big, float other) => big.Add(new BigComplex(other));
+    public static BigComplex operator -(BigComplex big, float other) => big.Subtract(new BigComplex(other));
+    public static BigComplex operator *(BigComplex big, float other) => big.Multiply(new BigComplex(other));
+    public static BigComplex operator /(BigComplex big, float other) => big.Divide(new BigComplex(other), MathContext.Unlimited);
+    public static BigComplex operator +(BigComplex big, double other) => big.Add(new BigComplex(other));
+    public static BigComplex operator -(BigComplex big, double other) => big.Subtract(new BigComplex(other));
+    public static BigComplex operator *(BigComplex big, double other) => big.Multiply(new BigComplex(other));
+    public static BigComplex operator /(BigComplex big, double other) => big.Divide(new BigComplex(other), MathContext.Unlimited);
+    public static BigComplex operator -(BigComplex big) => big.Negate();
 }
 

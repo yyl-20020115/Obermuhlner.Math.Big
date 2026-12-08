@@ -3,7 +3,7 @@ namespace Obermuhlner.Math.Big;
 /**
  * Provides advanced functions operating on {@link BigComplex}s.
  */
-public class BigComplexMath
+public static class BigComplexMath
 {
     private static readonly BigDecimal TWO = BigDecimal.ValueOf(2);
 
@@ -15,7 +15,7 @@ public class BigComplexMath
 	 * @return the calculated {@link BigComplex} result
 	 * @see BigComplex#reciprocal(MathContext)
 	 */
-    public static BigComplex Reciprocal(BigComplex x, MathContext mathContext) => x.Reciprocal(mathContext);
+    public static BigComplex Reciprocal(this BigComplex x, MathContext mathContext) => x.Reciprocal(mathContext);
 
     /**
 	 * Calculates the conjugate of the given complex number using the specified {@link MathContext}.
@@ -24,7 +24,7 @@ public class BigComplexMath
 	 * @return the calculated {@link BigComplex} result
 	 * @see BigComplex#conjugate()
 	 */
-    public static BigComplex Conjugate(BigComplex x) => x.Conjugate();
+    public static BigComplex Conjugate(this BigComplex x) => x.Conjugate();
 
     /**
 	 * Calculates the absolute value (also known as magnitude, length or radius) of the given complex number using the specified {@link MathContext}.
@@ -34,7 +34,7 @@ public class BigComplexMath
 	 * @return the calculated {@link BigComplex} result
 	 * @see BigComplex#abs(MathContext)
 	 */
-    public static BigDecimal Abs(BigComplex x, MathContext mathContext) => x.Abs(mathContext);
+    public static BigDecimal Abs(this BigComplex x, MathContext mathContext) => x.Abs(mathContext);
 
     /**
 	 * Calculates the square of the absolute value (also known as magnitude, length or radius) of the given complex number using the specified {@link MathContext}.
@@ -44,7 +44,7 @@ public class BigComplexMath
 	 * @return the calculated {@link BigComplex} result
 	 * @see BigComplex#absSquare(MathContext)
 	 */
-    public static BigDecimal AbsSquare(BigComplex x, MathContext mathContext) => x.AbsSquare(mathContext);
+    public static BigDecimal AbsSquare(this BigComplex x, MathContext mathContext) => x.AbsSquare(mathContext);
 
     /**
 	 * Calculates the angle in radians of the given complex number using the specified {@link MathContext}.
@@ -54,7 +54,7 @@ public class BigComplexMath
 	 * @return the calculated {@link BigComplex} angle in radians
 	 * @see BigComplex#angle(MathContext)
 	 */
-    public static BigDecimal Angle(BigComplex x, MathContext mathContext) => x.Angle(mathContext);
+    public static BigDecimal Angle(this BigComplex x, MathContext mathContext) => x.Angle(mathContext);
 
     /**
 	 * Calculates the factorial of the specified {@link BigComplex}.
@@ -80,7 +80,7 @@ public class BigComplexMath
 	 * @see BigDecimalMath#factorial(BigDecimal, MathContext)
 	 * @see #gamma(BigComplex, MathContext)
 	 */
-    public static BigComplex Factorial(BigComplex x, MathContext mathContext)
+    public static BigComplex Factorial(this BigComplex x, MathContext mathContext)
     {
         if (x.IsReal && BigDecimalMath.IsIntValue(x.real) && x.real.ToInt32Exact() > 0)
         {
@@ -126,7 +126,7 @@ public class BigComplexMath
 	 * @see BigDecimalMath#gamma(BigDecimal, MathContext)
 	 * @see #factorial(BigComplex, MathContext)
 	 */
-    public static BigComplex Gamma(BigComplex x, MathContext mathContext) => Factorial(x.Subtract(BigComplex.ONE), mathContext);
+    public static BigComplex Gamma(this BigComplex x, MathContext mathContext) => Factorial(x.Subtract(BigComplex.ONE), mathContext);
 
 
     /**
@@ -138,7 +138,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated exponent {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Exp(BigComplex x, MathContext mathContext)
+    public static BigComplex Exp(this BigComplex x, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -157,7 +157,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated sine {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Sin(BigComplex x, MathContext mathContext)
+    public static BigComplex Sin(this BigComplex x, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -173,7 +173,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated cosine {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Cos(BigComplex x, MathContext mathContext)
+    public static BigComplex Cos(this BigComplex x, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -192,7 +192,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated tangens {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Tan(BigComplex x, MathContext mathContext)
+    public static BigComplex Tan(this BigComplex x, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -208,7 +208,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated arc tangens {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Atan(BigComplex x, MathContext mathContext)
+    public static BigComplex Atan(this BigComplex x, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -224,7 +224,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated arc cotangens {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Acot(BigComplex x, MathContext mathContext)
+    public static BigComplex Acot(this BigComplex x, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -240,7 +240,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated arc sine {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Asin(BigComplex x, MathContext mathContext)
+    public static BigComplex Asin(this BigComplex x, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -256,7 +256,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated arc cosine {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Acos(BigComplex x, MathContext mathContext)
+    public static BigComplex Acos(this BigComplex x, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -272,7 +272,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated square root {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Sqrt(BigComplex x, MathContext mathContext)
+    public static BigComplex Sqrt(this BigComplex x, MathContext mathContext)
     {
         // https://math.stackexchange.com/questions/44406/how-do-i-get-the-square-root-of-a-complex-number
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
@@ -292,7 +292,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated natural logarithm {@link BigComplex} with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Log(BigComplex x, MathContext mathContext)
+    public static BigComplex Log(this BigComplex x, MathContext mathContext)
     {
         // https://en.wikipedia.org/wiki/Complex_logarithm
         MathContext mc1 = new(mathContext.Precision + 20, mathContext.RoundingMode);
@@ -315,7 +315,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated x to the power of y with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Pow(BigComplex x, long y, MathContext mathContext)
+    public static BigComplex Pow(this BigComplex x, long y, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 10, mathContext.RoundingMode);
 
@@ -354,7 +354,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated x to the power of y with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Pow(BigComplex x, BigDecimal y, MathContext mathContext)
+    public static BigComplex Pow(this BigComplex x, BigDecimal y, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -372,7 +372,7 @@ public class BigComplexMath
 	 * @param mathContext the {@link MathContext} used for the result
 	 * @return the calculated x to the power of y with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Pow(BigComplex x, BigComplex y, MathContext mathContext)
+    public static BigComplex Pow(this BigComplex x, BigComplex y, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -389,7 +389,7 @@ public class BigComplexMath
 	 *
 	 * @return the calculated n'th root of x with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Root(BigComplex x, BigDecimal n, MathContext mathContext)
+    public static BigComplex Root(this BigComplex x, BigDecimal n, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
@@ -406,7 +406,7 @@ public class BigComplexMath
 	 *
 	 * @return the calculated n'th root of x with the precision specified in the <code>mathContext</code>
 	 */
-    public static BigComplex Root(BigComplex x, BigComplex n, MathContext mathContext)
+    public static BigComplex Root(this BigComplex x, BigComplex n, MathContext mathContext)
     {
         MathContext mc = new(mathContext.Precision + 4, mathContext.RoundingMode);
 
